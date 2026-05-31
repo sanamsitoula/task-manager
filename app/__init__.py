@@ -22,4 +22,7 @@ def create_app(test_config=None):
     from .routes import api
     app.register_blueprint(api, url_prefix='/')
 
+    with app.app_context():
+        db.create_all()
+
     return app
