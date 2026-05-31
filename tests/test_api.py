@@ -1,20 +1,18 @@
-import os
 import pytest
 from app import create_app
 from app.models import db
 
 @pytest.fixture
 def app():
-    os.environ['DATABASE_URL'] = 'sqlite:///:memory:'
-    application = create_app(test_config={'TESTING': True})
+    application = create_app(test_config={
+        'TESTING': True,
+        'SQLALCHEMY_DATABASE_URI': 'sqlite:///:memory:'
+    })
 
     with application.app_context():
         db.create_all()
         yield application
         db.drop_all()
-        db.engine.dispose()
-
-    del os.environ['DATABASE_URL']
 
 @pytest.fixture
 def client(app):
